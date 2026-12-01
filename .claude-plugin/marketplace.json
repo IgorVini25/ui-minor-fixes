@@ -1,0 +1,14 @@
+{
+  "name": "igorvini25-ui-minor-fixes",
+  "description": "UI/UX polish tools",
+  "owner": {
+    "name": "Igor Diniz"
+  },
+  "plugins": [
+    {
+      "name": "ui-minor-fixes",
+      "source": "./plugins/ui-minor-fixes",
+      "description": "Audit and fix small UI/UX defects by measuring the rendered page."
+    }
+  ]
+}
