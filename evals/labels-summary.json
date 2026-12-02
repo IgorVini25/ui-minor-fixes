@@ -1,0 +1,102 @@
+{
+ "note": "Blind labels of 115 findings (generated screens + 18 local projects, names withheld). before = detector as labeled; final = same findings re-checked with the final audit.js. Final numbers are in-sample: the fixes were made looking at these labels.",
+ "date": "2026-12-02",
+ "types": {
+  "orphan-item": {
+   "before": {
+    "T": 14,
+    "F": 5,
+    "U": 0
+   },
+   "after": {
+    "T": 14,
+    "F": 1,
+    "U": 0
+   }
+  },
+  "outside-viewport": {
+   "before": {
+    "T": 3,
+    "F": 0,
+    "U": 0
+   },
+   "after": {
+    "T": 3,
+    "F": 0,
+    "U": 0
+   }
+  },
+  "off-center": {
+   "before": {
+    "T": 12,
+    "F": 4,
+    "U": 3
+   },
+   "after": {
+    "T": 12,
+    "F": 4,
+    "U": 2
+   }
+  },
+  "overflow-x": {
+   "before": {
+    "T": 1,
+    "F": 9,
+    "U": 0
+   },
+   "after": {
+    "T": 1,
+    "F": 0,
+    "U": 0
+   }
+  },
+  "wrap": {
+   "before": {
+    "T": 31,
+    "F": 0,
+    "U": 3
+   },
+   "after": {
+    "T": 31,
+    "F": 0,
+    "U": 3
+   }
+  },
+  "child-outside": {
+   "before": {
+    "T": 1,
+    "F": 10,
+    "U": 0
+   },
+   "after": {
+    "T": 1,
+    "F": 0,
+    "U": 0
+   }
+  },
+  "outside-container": {
+   "before": {
+    "T": 14,
+    "F": 0,
+    "U": 1
+   },
+   "after": {
+    "T": 14,
+    "F": 0,
+    "U": 1
+   }
+  },
+  "sibling-height": {
+   "before": {
+    "T": 0,
+    "F": 3,
+    "U": 1
+   },
+   "after": {
+    "T": 0,
+    "F": 0,
+    "U": 1
+   }
+  }
+ }
+}

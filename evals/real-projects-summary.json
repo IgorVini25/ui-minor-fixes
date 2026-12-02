@@ -1,0 +1,17 @@
+{
+  "projects": 18,
+  "pages": 105,
+  "redirected": 28,
+  "withFindings": 45,
+  "findings": 114,
+  "types": {
+    "orphan-item": 8,
+    "outside-container": 22,
+    "off-center": 23,
+    "wrap": 54,
+    "sibling-height": 1,
+    "outside-viewport": 2,
+    "squeezed-input": 3,
+    "icon-size": 1
+  }
+}
