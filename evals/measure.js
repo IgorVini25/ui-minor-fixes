@@ -16,9 +16,8 @@ async function measure(browser, file) {
     const page = await browser.newPage({ viewport: { width: w, height: 900 } });
     await page.goto('file:///' + path.resolve(file).replace(/\\/g, '/'));
     await page.waitForTimeout(150);
-    const findings = await page.evaluate(AUDIT);
-    if (w === 1280) buttons = await page.evaluate(() =>
-      document.querySelectorAll('button, a[class*=btn], a[class*=button], [role=button]').length);
+    const { scanned, findings } = await page.evaluate(AUDIT);
+    if (w === 1280) buttons = scanned.buttons;
     for (const f of findings) {
       const key = f.type + '|' + (f.el || f.parent);
       if (!distinct.has(key)) distinct.set(key, []);

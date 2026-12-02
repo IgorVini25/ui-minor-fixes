@@ -29,6 +29,20 @@
   #d-sibling .btn { padding: 0 16px; }                                          /* heights differ: 40 vs 52 */
   #d-orphan { display: flex; flex-wrap: wrap; gap: 8px; width: 300px; }
   #d-orphan .btn { width: 120px; min-height: 40px; }                            /* third one drops to a new row */
+  #d-outside { margin-left: 520px; width: 160px; padding: 10px 0; }             /* sticks out of its card */
+  #d-offscreen { position: relative; left: -40px; padding: 10px 16px; }         /* partly off the screen */
+  #d-clipped { display: inline-block; width: 70px; overflow: hidden; white-space: nowrap; } /* text cut, no ellipsis */
+  #d-ovbox { position: relative; height: 64px; }
+  #d-ov-a { position: absolute; left: 0; top: 0; background: #fff3cd; padding: 4px 8px; font-size: 13px; }
+  #d-ov-b { position: absolute; left: 24px; top: 6px; padding: 4px 10px; }      /* sits on top of the notice */
+
+  /* ---- controls that must NOT be flagged ---- */
+  #c-trunc { display: inline-block; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 10px 12px; text-align: left; }
+  #c-smallicon { font-size: 11px; }
+  #c-smallicon svg { width: 12px; height: 12px; }
+  #c-photo { padding: 0; width: 112px; height: 112px; overflow: hidden; display: block; }
+  #c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 240px; }
+  #c-center { display: flex; align-items: center; gap: 8px; }
 </style>
 </head>
 <body>
@@ -67,6 +81,24 @@
     <button class="btn">Semana</button>
     <button class="btn">Mês</button>
   </div></section>
+
+<section><h2>Defect: button sticks out of its card</h2>
+  <button class="btn" id="d-outside">Recolher</button></section>
+
+<div style="padding:8px 0"><button class="btn" id="d-offscreen">Voltar</button></div>
+
+<section><h2>Defect: clipped text without ellipsis</h2>
+  <span id="d-clipped">Em andamento</span></section>
+
+<section><h2>Defect: overlapping positioned elements</h2>
+  <div id="d-ovbox"><span id="d-ov-a">Localização indisponível — marque no mapa</span><button class="btn" id="d-ov-b" aria-label="Info">i</button></div></section>
+
+<section><h2>Controls: truncation, small icon, photo, grid, centered row</h2>
+  <div id="c-r1"><button class="btn" id="c-trunc">Texto muito longo truncado de propósito</button></div>
+  <div id="c-r2"><button class="btn ok" id="c-smallicon"><svg><use href="#i"/></svg>Pequeno</button></div>
+  <div id="c-r3"><button class="btn ghost" id="c-photo"><img alt="" width="110" height="110" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" style="display:block;background:#ccd"></button></div>
+  <div id="c-grid"><button class="btn ok" id="c-g1">Foto 1</button><button class="btn ok" id="c-g2">Foto 2</button><button class="btn ok" id="c-g3">Foto 3</button></div>
+  <div id="c-center"><button class="btn ok" id="c-m1" style="min-height:36px">☰</button><button class="btn ok" id="c-m2" style="min-height:48px">Continuar</button></div></section>
 
 <section><h2>Controls (no defects expected)</h2>
   <div class="row" id="c-row">

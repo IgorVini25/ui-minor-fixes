@@ -26,6 +26,7 @@ After the screen is built, run the workflow below.
 1. **Get the page rendering.** Use the project's dev server, or a static file. Playwright (Chromium) is the default tool.
 2. **Pick viewports.** At minimum 320, 375, 768 and 1280 px wide. Add the widths where the project's own breakpoints switch (a defect often appears just above or below one).
 3. **Run the audit script** `scripts/audit.js` (next to this file) with `page.evaluate` at each viewport, on each important screen and each important state (default, hover, focus, loading, error, long text, open modal/menu).
+   The script returns `{ scanned, findings }`. **Read `scanned` first** (`title`, `url`, `buttons`, `width`): if it is not the screen you meant (a login page after the session expired, an empty state) or `buttons` is 0, the empty list means nothing; fix the setup and run again.
 4. **Look at every finding.** Take an element screenshot with ~16 px padding for each flagged element and view it. Discard false positives. Keep a short list: selector, viewport, defect, evidence (measured numbers).
 5. **Fix at the root.** Prefer a fix that holds for all widths over a per-width patch (see the table below).
 6. **Re-run steps 3-4.** The task is done only when the same audit is clean and the crops look right. Report what changed and what was left alone.
@@ -40,6 +41,9 @@ After the screen is built, run the workflow below.
 | Icon too small or too big for its label | Icon height under 0.8x or over 1.8x the font size, or under 14 px | Size icons in `em` (e.g. `1.1em`), not px; keep `flex-shrink: 0` |
 | Buttons in one row with different sizes | Same row (tops within 2 px), heights differ by more than 2 px, or widths differ without a reason | Same `min-height`, same padding, same `box-sizing`; make variants (primary/outline) share a border width (use a transparent border on the filled one) |
 | Hairline over a border | Thin absolutely positioned pseudo-element, `outline`/`box-shadow` ring that does not follow `border-radius` or is offset from the border box, or a child poking out of the parent | Remove or align the pseudo-element, set `outline-offset`, match `border-radius`, use `overflow: clip` only if the overflow is not intentional |
+| Button sticks out of its card or off the screen (`outside-container`, `outside-viewport`) | Button box passes the edge of the nearest clipping or bordered parent, or the viewport width, often at 320-360 px | Let the row wrap or stack, `min-width: 0` on flex children, shorter label; check at 320, 340 and 360 px |
+| Text cut without an ellipsis (`clipped-text`) | `overflow: hidden` element whose text is wider than the box and has no `text-overflow: ellipsis` | Allow wrapping, widen the box, or add the ellipsis on purpose |
+| Elements on top of each other (`overlap`) | Two absolute/fixed elements whose boxes intersect (a notice under a map button) | Move one, or give them a shared layout (flex/grid) instead of independent offsets |
 | Clipped focus ring or shadow | Ring is cut off by a parent with `overflow: hidden` | Add padding to the parent or move the ring inward with `outline-offset: -2px` |
 
 Also look at, by eye, in the crops: uneven padding between a label and its icon, buttons touching each other without a gap, misaligned baselines in a row, and text touching an edge.
@@ -52,5 +56,6 @@ Also look at, by eye, in the crops: uneven padding between a label and its icon,
 - Do not "fix" intentional differences (a primary button that is wider on purpose, a pill next to a square icon button). When unsure, list it as a question instead of changing it.
 - Prefer relative units (`em`, `rem`, `%`, `min-height`) over per-breakpoint pixel patches.
 - If the project uses a component library or design tokens, fix the shared component or token, not each call site.
-- If the script returns an empty list, that is not proof the screen is fine: still look at the screenshots.
+- If the script returns an empty list, that is not proof the screen is fine: check `scanned`, and still look at the screenshots. The script cannot see everything (it did not catch a button sticking out of a card until `outside-container` was added), so measure suspicious elements by hand too.
+- Ignore findings that are deliberate: a badge on an icon button (`child-outside`), text truncated with an ellipsis, a grid with a short last row.
 - Final report: a table of findings (before/after), what was left untouched, and the viewports tested.

@@ -1,7 +1,7 @@
 {
   "name": "ui-minor-fixes",
   "description": "Finds and fixes small UI/UX defects (wrapped or off-center button text, tiny icons, mismatched button sizes, stray hairlines) by measuring the rendered page at several viewport widths.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": { "name": "Igor Diniz" },
   "license": "MIT"
 }
