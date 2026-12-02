@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a top app bar for a mobile web app with a hamburger menu button, the app logo text 'Agenda+', a search icon button, a notifications icon button with an unread count, and a user avatar.

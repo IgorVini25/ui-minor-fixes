@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a pricing section with three plan cards side by side (title, price, feature list with check icons, 'Assinar' button), the middle one highlighted with a 'Mais popular' tag.

@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a data table toolbar with a search field, 'Status' and 'Período' filter dropdown buttons, an 'Exportar' button with a download icon and a 'Novo cliente' primary button.

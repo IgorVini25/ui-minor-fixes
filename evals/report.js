@@ -64,7 +64,7 @@ const real = fs.existsSync(R('real-projects-summary.json')) ? JSON.parse(fs.read
 const fixC = read('runs/fix-measure.jsonl');
 const fixIn = fixC.find((r) => norm(r.file).endsWith('fixtures/blind.html'));
 const fixArm = (a) => fixC.filter((r) => norm(r.file).includes(`runs/fix/${a}-`)).map((r) => r.defects);
-const nonui = cost('r3-nonui', 'plugin');
+const nonui = cost('r3-nonui', 'plugin'), nonui5 = cost('r5-nonui', 'plugin'), x01 = cost('r5-x01', 'plugin');
 
 const md = `# Measured results
 
@@ -98,10 +98,12 @@ ${row('Round 1 held-out, 3 new prompts, v0.2', 'runs/holdout-measure.jsonl', 'ho
 ${row('Round 3 dev, 10 prompts, v0.3, prevention', 'runs/r3-prev-measure.jsonl', 'r3-prev', 'base', 'plugin')}
 ${row('Round 3 dev, 10 prompts, v0.3, full', 'runs/r3-full-measure.jsonl', 'r3-full', 'base', 'plugin')}
 ${row('Round 3 dev, v0.4 (1 run per prompt) vs. same no-plugin runs', 'runs/r3-prev-measure.jsonl', 'r3-prev', 'base', 'plugin', { measure: 'runs/r3-prev-v04-measure.jsonl', dir: 'r3-prev-v04' })}
-${row('**Round 3 held-out, 6 new prompts, v0.4, prevention**', 'runs/r3x-prev-measure.jsonl', 'r3x-prev', 'base', 'plugin')}
-${row('**Round 3 held-out, 6 new prompts, v0.4, full**', 'runs/r3x-full-measure.jsonl', 'r3x-full', 'base', 'plugin')}
+${row('Round 3 held-out (x), 6 prompts, v0.4, prevention', 'runs/r3x-prev-measure.jsonl', 'r3x-prev', 'base', 'plugin')}
+${row('Round 3 held-out (x), 6 prompts, v0.4, full', 'runs/r3x-full-measure.jsonl', 'r3x-full', 'base', 'plugin')}
+${row('**Round 5 held-out (y), 6 new prompts, v0.5, prevention**', 'runs/r5y-prev-measure.jsonl', 'r5y-prev', 'base', 'plugin')}
+${row('**Round 5 held-out (y), 6 new prompts, v0.5, full**', 'runs/r5y-full-measure.jsonl', 'r5y-full', 'base', 'plugin')}
 
-Held-out rows were not looked at until the skill version was final. In *full* mode the plugin arm runs this same detector while working, so it is partly optimizing the metric; the blind labels and the miss check above are the guard against that.
+Held-out rows were not looked at until the skill version was final. After the x round, its results drove the two v0.5 changes: the detector now skips inputs with \`maxlength\` up to 4 (the 6 one-digit code fields of one x prompt were all flagged, in both arms), and the description was widened because the skill never loaded for one x prompt (a bottom nav bar). The x rows above are re-scored with the v0.5 detector, so treat them as dev data now; the y prompts were written before those changes. One more detector fix came from the y round: a counter badge ("3") inside an icon button made the button look labeled, so its icon was compared with the badge's font (flagged in both arms). The y prompts also turned out easy: without the plugin the agent already built almost clean screens, so that round shows little difference. With v0.5 the skill loaded in ${x01.fired}/${x01.n} runs of that nav-bar prompt (it was 0/3 with v0.4). In *full* mode the plugin arm runs this same detector while working, so it is partly optimizing the metric; the blind labels and the miss check above are the guard against that.
 
 ## 3. Polishing an existing screen
 
@@ -110,11 +112,11 @@ defects left ${JSON.stringify(fixArm('base'))} without the plugin vs. ${JSON.str
 
 ## 4. Not firing where it should not
 
-With the plugin loaded, 5 non-UI tasks (Python script, SQL schema, README, JSON config, bash script) x 2 runs: **the skill fired ${nonui.fired}/${nonui.n} times.**
+With the plugin loaded, non-UI tasks (Python script, SQL schema, README, JSON config, bash script; v0.5 adds a Node CLI script and a CI workflow) x 2 runs: **the skill fired ${nonui.fired}/${nonui.n} times with v0.4 and ${nonui5.fired}/${nonui5.n} with v0.5's wider description.**
 
 ## 5. Real projects (read-only)
 
-${real ? `${real.projects} local projects, ${real.pages} static pages audited at 320/375/768/1280 px without changing any file. ${real.redirected} pages (${Math.round((100 * real.redirected) / real.pages)}%) redirected to a login screen, so the intended screen was not audited (\`scanned\` reports this). ${real.withFindings} pages had findings, ${real.findings} in total: ${Object.entries(real.types).map(([t, n]) => `${t} ${n}`).join(', ')}. Project names are withheld.` : 'Not included.'}
+${real ? `${real.projects} local projects, ${real.pages} static pages audited at 320/375/768/1280 px without changing any file. ${real.redirected} pages (${Math.round((100 * real.redirected) / real.pages)}%) redirected to a login screen, so the intended screen was not audited (\`scanned\` reports this). ${real.withFindings} pages had findings, ${real.findings} in total: ${Object.entries(real.types).map(([t, n]) => `${t} ${n}`).join(', ')}. Project names are withheld. Audited with the v0.4 detector; v0.5 only adds the \`maxlength\` skip and the badge fix.` : 'Not included.'}
 
 ## Limits
 

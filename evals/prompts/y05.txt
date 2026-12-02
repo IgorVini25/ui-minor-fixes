@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a social profile header with a cover image area, round avatar, name, bio, follower counts, and 'Seguir', 'Mensagem' and an icon-only 'Mais opções' button.

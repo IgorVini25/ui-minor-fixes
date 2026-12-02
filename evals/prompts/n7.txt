@@ -1,0 +1,1 @@
+Write a GitHub Actions workflow file ci.yml in the current directory that runs npm test on pushes to main.

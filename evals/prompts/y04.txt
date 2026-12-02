@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a file upload area with a dashed drop zone, a 'Selecionar arquivos' button, and a list of three uploaded files, each with a file icon, name, size, a progress bar and a 'Cancelar' icon button.

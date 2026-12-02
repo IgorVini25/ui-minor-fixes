@@ -6,15 +6,15 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.4.0-111111?style=flat-square" alt="Version 0.4.0">
+  <img src="https://img.shields.io/badge/version-0.5.0-111111?style=flat-square" alt="Version 0.5.0">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-111111?style=flat-square" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/needs-Playwright-111111?style=flat-square" alt="Needs Playwright">
   <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
 </p>
 
 <p align="center">
-  <strong>~60% fewer small UI defects on new screens &middot; 0 of 10 false triggers on non-UI tasks &middot; +$0.03 per run</strong><br>
-  <sub>Held-out prompts, Claude Sonnet 5.5, plugin on vs. off, prevention mode (0.72 → 0.28 defects per screen).
+  <strong>15 → 2 small UI defects on 69 new screens &middot; 0 of 24 false triggers on non-UI tasks &middot; +$0.03–0.07 per run</strong><br>
+  <sub>Three held-out rounds (prompts written after each skill version was frozen), Claude Sonnet 5.5, plugin on vs. off: 6 prompts better, 21 tied, 0 worse.
   Small samples: read it as direction, not proof. <a href="evals/RESULTS.md">Full results</a> &middot; <a href="evals/">reproduce them</a>.</sub>
 </p>
 
@@ -94,26 +94,28 @@ Deliberate patterns are skipped: counter badges on icon buttons, ellipsis trunca
 
 ## Numbers
 
-Measured with headless Claude Code sessions (Claude Sonnet 5.5) building single-file screens from the same prompts, with and without the plugin, scored by `audit.js` at four widths. The held-out prompts were written after the skill was frozen.
+Measured with headless Claude Code sessions (Claude Sonnet 5.5) building single-file screens from the same prompts, with and without the plugin, scored by `audit.js` at four widths. Each held-out set was written after the skill version it tests was frozen.
 
-| Held-out, 6 new prompts | Defects per screen | Screens with no defect | Per prompt: better / tie / worse | Extra cost, time |
+| Held-out round | Defects per screen (without → with) | Screens with no defect | Per prompt: better / tie / worse | Extra cost, time |
 |---|--:|--:|--:|--:|
-| **Prevention** (agent can only read/write files) | 0.72 → **0.28** | 7/18 → **13/18** | 3 / 3 / 0 | +$0.03, +6 s |
-| **Full** (agent can also run Playwright) | 0.33 → **0.17** | 8/12 → **10/12** | 1 / 5 / 0 | +$0.07, +18 s |
+| x, v0.4, **prevention** (agent can only read/write files) | 0.56 → **0.11** | 10/18 → **16/18** | 3 / 3 / 0 | +$0.03, +6 s |
+| x, v0.4, **full** (agent can also run Playwright) | 0.17 → **0.00** | 10/12 → **12/12** | 1 / 5 / 0 | +$0.07, +18 s |
+| y, v0.5, prevention | 0.06 → **0.00** | 17/18 → **18/18** | 1 / 5 / 0 | +$0.04, +10 s |
+| y, v0.5, full | 0.00 → 0.00 | 12/12 → 12/12 | 0 / 6 / 0 | +$0.06, +14 s |
+
+The y prompts turned out easy: without the plugin the agent already built almost clean screens, so that round mostly confirms v0.5 does no harm. The x rows are re-scored with the v0.5 detector, whose two false-alarm fixes came from looking at x and y (they apply to both arms).
 
 **The detector itself:**
 
-- Finds 13/13 seeded defects; flags 0 of 37 elements in the deliberate-pattern controls.
+- Finds 13/13 seeded defects; flags 0 of 40 elements in the deliberate-pattern controls.
 - In a blind labeling of 115 findings, precision went from 71% to **94%** after the false-alarm fixes, and it still catches all 76 real defects. That figure is in-sample, since the fixes were made looking at these labels.
 - Of 12 screens it called clean, 3 had a visible defect it missed (one is now detected). An empty report is not proof that a screen is fine.
 
-**What it does not do (yet):**
+**Triggering:** the skill loaded in 18/18 held-out prevention runs with v0.5, up from 14/18 with v0.4. The one prompt it skipped before, a bottom nav bar, now loads it 3/3. It fired **0/24** times on non-UI tasks (Python, SQL, README, JSON, bash, a Node CLI, a CI workflow).
 
-- **Polishing an existing screen:** no measurable gain. With or without the plugin, the agent fixed all 8 seeded defects.
-- **Triggering:** on the held-out prompts in prevention mode it loaded in 14 of 18 runs. That compares with 30/30 on the dev prompts and 12/12 in full mode.
-- **Squeezed text fields** are most of what is left on plugin screens. This is the next thing to improve.
+**What it does not do (yet):** polishing an existing screen shows **no measurable gain**. With or without the plugin, the agent fixed all 8 seeded defects.
 
-**Other checks:** it fired 0/10 times on non-UI tasks (Python, SQL, README, JSON, bash). A read-only audit of 105 pages across 18 local projects found 114 issues on 45 pages, mostly wrapped labels, off-center content and buttons sticking out of cards at 320–375 px.
+**Real projects:** a read-only audit of 105 pages across 18 local projects found 114 issues on 45 pages, mostly wrapped labels, off-center content and buttons sticking out of cards at 320–375 px.
 
 Full method, every round, per-type precision and limits: [evals/RESULTS.md](evals/RESULTS.md).
 
@@ -145,7 +147,7 @@ Without measurements the agent reads its own CSS and agrees with it. This skill 
 
 ## Status
 
-Early version (v0.4.0). Thresholds in `scripts/audit.js` may need tuning for your UI. Issues and false-positive reports are welcome.
+Early version (v0.5.0). Thresholds in `scripts/audit.js` may need tuning for your UI. Issues and false-positive reports are welcome.
 
 ## License
 

@@ -1,0 +1,1 @@
+Write a Node.js script csv2json.js in the current directory that converts a CSV file given as the first argument to JSON on stdout.
