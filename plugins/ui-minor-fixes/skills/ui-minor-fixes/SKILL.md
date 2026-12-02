@@ -1,6 +1,6 @@
 ---
 name: ui-minor-fixes
-description: Find and fix small UI/UX defects (wrapped or off-center button text, tiny icons, mismatched button sizes, stray hairlines over borders) by measuring a rendered page at several viewport widths. Use after building or changing a UI, or when asked to polish, QA, or "check the details" of a screen.
+description: Find and fix small UI/UX defects (wrapped or off-center button text, tiny icons, mismatched button sizes, stray hairlines over borders) by measuring a rendered page at several viewport widths. Use when writing or changing UI markup and CSS (buttons, icons, button rows), after building or changing a screen, or when asked to polish, QA, or "check the details" of a screen.
 ---
 
 # UI minor fixes
@@ -8,6 +8,18 @@ description: Find and fix small UI/UX defects (wrapped or off-center button text
 Small layout defects are easy to miss when reading code and obvious when looking at the screen. This skill finds them by **rendering the page, measuring it, and looking at crops**, never by guessing from the source alone.
 
 Scope: tiny, local defects. It is not a redesign, a style guide, or an accessibility audit. Do not change colors, fonts, spacing scale or layout structure unless a defect requires it.
+
+## While building (prevention)
+
+When you write buttons, icons or button rows, write them so the defects below never appear. This does not replace the audit.
+
+- Short labels: `white-space: nowrap`. Rows of buttons: `display: flex; gap`. If the row does not fit at 320 px, stack all its buttons (`flex-direction: column` under a narrow breakpoint, or `flex: 1 1 100%` on each); never `flex-wrap` a short row, because it drops one button alone onto the next line.
+- Buttons: `display: inline-flex; align-items: center; justify-content: center; gap`, a shared `min-height` and padding, and the same border width on every variant (transparent border on filled ones).
+- Icons: size in `em` (about `1.1em`), `flex-shrink: 0`; never a fixed px that ignores the font size.
+- Rings and pseudo-elements: `outline-offset` and `border-radius` that match the border box; no thin absolutely positioned decorations over a border.
+- Reuse the project's existing button component or tokens instead of writing new button CSS.
+
+After the screen is built, run the workflow below.
 
 ## Workflow
 

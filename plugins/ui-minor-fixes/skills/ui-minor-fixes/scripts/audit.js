@@ -98,7 +98,8 @@
       if (Math.max(...hs) - Math.min(...hs) > 2)
         out.push({ type: 'sibling-height', parent: sel(p), heights: hs.map(Math.round) });
     }
-    if (rows.length === 2 && rows[1].items.length === 1)
+    // órfão = a 2ª linha tem 1 botão E a 1ª linha tem 2+ (dois botões empilhados de propósito não contam)
+    if (rows.length === 2 && rows[0].items.length >= 2 && rows[1].items.length === 1)
       out.push({ type: 'orphan-item', parent: sel(p), item: sel(els[rows[1].items[0]]) });
   }
   return out;
