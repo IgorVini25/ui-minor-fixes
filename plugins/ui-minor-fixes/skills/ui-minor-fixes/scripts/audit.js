@@ -106,7 +106,8 @@
 
     // 3. icon size vs. font size (ratio only; photos inside the button are content, not icons)
     // (icon-only buttons have no label to compare with, so they are skipped)
-    for (const ic of (el.textContent || '').trim() ? el.querySelectorAll('svg, img, i, [class*=icon]') : []) {
+    const label = badges.reduce((t, b) => t.replace(b.textContent, ''), el.textContent || '').trim(); // a counter badge is not a label
+    for (const ic of label ? el.querySelectorAll('svg, img, i, [class*=icon]') : []) {
       if (!visible(ic)) continue;
       const ib = ic.getBoundingClientRect();
       if (ib.height > fs * 4 || ib.width > fs * 4) continue;
@@ -176,6 +177,7 @@
   // 8. text field squeezed by the buttons next to it (placeholder cut, nowhere to type)
   for (const inp of document.querySelectorAll('input:not([type]), input[type=text], input[type=search], input[type=email], input[type=tel], input[type=url], input[type=password], textarea')) {
     if (!visible(inp)) continue;
+    if (inp.maxLength > 0 && inp.maxLength <= 4) continue; // narrow on purpose: code digits, state, CVV
     const w = inp.getBoundingClientRect().width;
     if (w < 100) out.push({ type: 'squeezed-input', el: sel(inp), w: Math.round(w) });
   }

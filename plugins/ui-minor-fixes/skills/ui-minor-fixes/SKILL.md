@@ -1,6 +1,6 @@
 ---
 name: ui-minor-fixes
-description: Find and fix small UI/UX defects (wrapped or off-center button text, tiny icons, mismatched button sizes, stray hairlines over borders) by measuring a rendered page at several viewport widths. Use when writing or changing UI markup and CSS (buttons, icons, button rows), after building or changing a screen, or when asked to polish, QA, or "check the details" of a screen.
+description: Find and fix small UI/UX defects (wrapped or off-center button text, tiny icons, mismatched button sizes, stray hairlines over borders) by measuring a rendered page at several viewport widths. Use before writing any HTML/CSS or UI component (screens, pages, forms, nav bars, app bars, toolbars, cards, dialogs, menus, buttons, icons), after building or changing a screen, or when asked to polish, QA, or "check the details" of a screen.
 ---
 
 # UI minor fixes
@@ -45,7 +45,7 @@ After the screen is built, run the workflow below. If this environment cannot ru
 | Hairline over a border | Thin absolutely positioned pseudo-element, `outline`/`box-shadow` ring that does not follow `border-radius` or is offset from the border box, or a child poking out of the parent | Remove or align the pseudo-element, set `outline-offset`, match `border-radius`, use `overflow: clip` only if the overflow is not intentional |
 | Button sticks out of its card or off the screen (`outside-container`, `outside-viewport`) | Button box passes the edge of the nearest clipping or bordered parent, or the viewport width, often at 320-360 px | Let the row wrap or stack, `min-width: 0` on flex children, shorter label; check at 320, 340 and 360 px |
 | Text cut without an ellipsis (`clipped-text`) | `overflow: hidden` element whose text is wider than the box and has no `text-overflow: ellipsis` | Allow wrapping, widen the box, or add the ellipsis on purpose |
-| Text field squeezed by buttons (`squeezed-input`) | A text input or textarea narrower than 100 px, usually in a row with buttons | `flex: 1 1 160px; min-width: 0` on the field; move the buttons to their own line on narrow screens |
+| Text field squeezed by buttons (`squeezed-input`) | A text input or textarea narrower than 100 px, usually in a row with buttons (fields with `maxlength` up to 4, such as code digits, are skipped) | `flex: 1 1 160px; min-width: 0` on the field; move the buttons to their own line on narrow screens |
 | Elements on top of each other (`overlap`) | Two absolute/fixed elements whose boxes intersect (a notice under a map button) | Move one, or give them a shared layout (flex/grid) instead of independent offsets |
 | Clipped focus ring or shadow | Ring is cut off by a parent with `overflow: hidden` | Add padding to the parent or move the ring inward with `outline-offset: -2px` |
 
