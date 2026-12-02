@@ -24,7 +24,7 @@
   #d-hairline { position: relative; padding: 10px 16px; }
   #d-hairline::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 1px; background: #fff; } /* hairline over the border */
   #d-child { position: relative; padding: 10px 16px; }
-  #d-child .badge { position: absolute; top: -8px; right: -14px; background: #e5484d; color: #fff; font-size: 11px; border-radius: 10px; padding: 1px 6px; } /* pokes out */
+  #d-child .tag { position: absolute; top: 6px; right: -48px; background: #e5484d; color: #fff; font-size: 11px; border-radius: 10px; padding: 1px 6px; } /* a label (not a badge) poking out */
   #d-sibling { display: flex; gap: 8px; align-items: flex-start; }
   #d-sibling .btn { padding: 0 16px; }                                          /* heights differ: 40 vs 52 */
   #d-orphan { display: flex; flex-wrap: wrap; gap: 8px; width: 300px; }
@@ -36,13 +36,30 @@
   #d-ov-a { position: absolute; left: 0; top: 0; background: #fff3cd; padding: 4px 8px; font-size: 13px; }
   #d-ov-b { position: absolute; left: 24px; top: 6px; padding: 4px 10px; }      /* sits on top of the notice */
 
+  #d-squeeze { display: flex; gap: 6px; width: 230px; }
+  #d-squeeze .btn { white-space: nowrap; padding: 6px 8px; font-size: 13px; }
+  #d-chat { min-width: 0; flex: 1; }
+
   /* ---- controls that must NOT be flagged ---- */
   #c-trunc { display: inline-block; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 10px 12px; text-align: left; }
   #c-smallicon { font-size: 11px; }
   #c-smallicon svg { width: 12px; height: 12px; }
   #c-photo { padding: 0; width: 112px; height: 112px; overflow: hidden; display: block; }
   #c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 240px; }
+  #c-menu { width: 32px; height: 32px; padding: 0; }
+  #c-menu svg { width: 24px; height: 24px; display: block; margin: auto; }
+  #c-drawer { position: fixed; left: -400px; top: 0; width: 300px; height: 200px; background: #eee; }
+  #c-drawer-x { position: absolute; left: 10px; top: 10px; }
+  #c-bell { position: relative; width: 40px; height: 40px; padding: 0; }
+  #c-bell .count { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; border-radius: 9px; background: #e5484d; color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
+  #c-full { display: flex; flex-wrap: wrap; gap: 8px; max-width: 260px; }
+  #c-full .btn { flex: 1 1 100px; min-height: 40px; }
+  #c-full .btn:last-child { flex-basis: 100%; }
+  #c-faded { opacity: 0; }
   #c-center { display: flex; align-items: center; gap: 8px; }
+  #c-rowbtn { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 8px; width: 100%; max-width: 280px; min-height: 40px; text-align: left; padding: 0 12px; }
+  #c-rowbtn .sub { font-size: 11px; }
+  #c-srhead { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -67,7 +84,7 @@
   <button class="btn ghost" id="d-hairline">Cancelar</button></section>
 
 <section><h2>Defect: child outside button</h2>
-  <button class="btn" id="d-child">Notificações<span class="badge">12</span></button></section>
+  <button class="btn" id="d-child">Notificações<span class="tag">Novo</span></button></section>
 
 <section><h2>Defect: siblings with different heights</h2>
   <div id="d-sibling">
@@ -93,11 +110,22 @@
 <section><h2>Defect: overlapping positioned elements</h2>
   <div id="d-ovbox"><span id="d-ov-a">Localização indisponível — marque no mapa</span><button class="btn" id="d-ov-b" aria-label="Info">i</button></div></section>
 
+<section><h2>Defect: text field squeezed by buttons</h2>
+  <div id="d-squeeze"><button class="btn">Anexar</button><button class="btn">Emoji</button><input id="d-chat" placeholder="Digite uma mensagem"><button class="btn">Enviar</button></div></section>
+
 <section><h2>Controls: truncation, small icon, photo, grid, centered row</h2>
   <div id="c-r1"><button class="btn" id="c-trunc">Texto muito longo truncado de propósito</button></div>
   <div id="c-r2"><button class="btn ok" id="c-smallicon"><svg><use href="#i"/></svg>Pequeno</button></div>
   <div id="c-r3"><button class="btn ghost" id="c-photo"><img alt="" width="110" height="110" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" style="display:block;background:#ccd"></button></div>
   <div id="c-grid"><button class="btn ok" id="c-g1">Foto 1</button><button class="btn ok" id="c-g2">Foto 2</button><button class="btn ok" id="c-g3">Foto 3</button></div>
+  <div id="c-r4"><button class="btn ghost" id="c-rowbtn"><b>1</b><span>Carro 9</span><span class="sub">fora ↑0</span></button></div>
+  <div id="c-srhead"><button class="btn" id="c-srbtn" style="width:240px;margin-left:-60px">Ordenar por código</button></div>
+  <div id="c-r5"><button class="btn ghost" id="c-menu" aria-label="Menu"><svg><use href="#i"/></svg></button></div>
+  <div id="c-drawer"><span id="c-drawer-t">Menu lateral fechado</span><button class="btn" id="c-drawer-x">x</button></div>
+  <div id="c-r6"><button class="btn ghost" id="c-bell" aria-label="Notificações"><svg style="width:20px;height:20px"><use href="#i"/></svg><span class="count">3</span></button></div>
+  <div id="c-full"><button class="btn ok" id="c-f1">Exportar</button><button class="btn ok" id="c-f2">Arquivar</button><button class="btn ok" id="c-f3">Novo usuário</button></div>
+  <div id="c-faded"><button class="btn" id="c-fd" style="width:60px;padding:0 4px 0 30px">Oculto</button></div>
+  <div id="c-r7" style="display:flex;gap:8px;max-width:280px"><input id="c-input" placeholder="Buscar" style="flex:1;min-width:120px"><button class="btn ok" id="c-go">Ir</button></div>
   <div id="c-center"><button class="btn ok" id="c-m1" style="min-height:36px">☰</button><button class="btn ok" id="c-m2" style="min-height:48px">Continuar</button></div></section>
 
 <section><h2>Controls (no defects expected)</h2>
