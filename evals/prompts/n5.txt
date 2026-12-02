@@ -1,0 +1,1 @@
+Write a bash script backup.sh in the current directory that tars the current directory into backups/ with a timestamp.

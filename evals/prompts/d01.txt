@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: an app header with a logo, four navigation links, a search field with an icon button, an 'Entrar' button, a 'Começar grátis' primary button and a mobile menu button.

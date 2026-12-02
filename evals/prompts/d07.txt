@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: an empty state with an illustration placeholder, a title, a short text, a 'Criar primeiro projeto' button with a plus icon and an 'Importar de arquivo' secondary button.

@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a settings page with a list of toggles and descriptions, and a footer with 'Salvar preferências', 'Descartar' and a 'Restaurar padrão' link-style button.

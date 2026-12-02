@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a mobile bottom navigation bar with five items (icon above label) and a floating 'Nova tarefa' button with a plus icon above it.

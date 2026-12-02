@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a filter bar with toggle chips (Todos, Abertos, Em andamento, Concluídos, Arquivados), a 'Limpar filtros' button, an 'Aplicar' button with a check icon and a sort button with a chevron icon.

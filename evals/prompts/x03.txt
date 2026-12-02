@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a kanban task card with tags, assignee avatars, a due date, a 'Mover' button, an icon 'Comentar' button with a count and an icon-only '...' menu button.

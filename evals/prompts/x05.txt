@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a calendar event popover with 'Editar', 'Duplicar' and 'Excluir' buttons, and an RSVP segmented control 'Sim', 'Não', 'Talvez'.

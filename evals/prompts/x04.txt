@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a shopping cart summary with quantity steppers (minus and plus buttons), 'Remover' text buttons, a coupon field with an 'Aplicar' button, and a 'Finalizar compra' primary button.

@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
-const AUDIT = fs.readFileSync(
+const AUDIT = fs.readFileSync(process.env.AUDIT_JS || // AUDIT_JS: testar uma versão candidata do script
   path.join(__dirname, '..', 'plugins', 'ui-minor-fixes', 'skills', 'ui-minor-fixes', 'scripts', 'audit.js'), 'utf8');
 const VIEWPORTS = [320, 375, 768, 1280];
 
@@ -27,7 +27,7 @@ async function measure(browser, file) {
   }
   const byType = {};
   for (const k of distinct.keys()) { const t = k.split('|')[0]; byType[t] = (byType[t] || 0) + 1; }
-  return { file, buttons, defects: distinct.size, byType, items: [...distinct.keys()] };
+  return { file, buttons, defects: distinct.size, byType, items: [...distinct.keys()], where: Object.fromEntries(distinct) };
 }
 
 (async () => {

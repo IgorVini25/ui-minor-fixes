@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a notifications panel: a header with 'Marcar todas como lidas' and a settings icon button, and five notifications, each with a 'Marcar como lida' text button and an icon-only dismiss button.

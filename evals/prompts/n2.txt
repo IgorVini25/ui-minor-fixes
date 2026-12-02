@@ -1,0 +1,1 @@
+Create schema.sql in the current directory with tables for users and orders, with a foreign key and indexes.

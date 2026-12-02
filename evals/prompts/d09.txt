@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a chat message composer with an attach icon button, an emoji icon button, a text input, a 'Enviar' button with a send icon, and a row of quick-reply chips above it.

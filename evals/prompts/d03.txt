@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a file upload card with a drop zone, three file rows with progress bars and 'Cancelar' or 'Tentar novamente' buttons, and a footer with 'Voltar' and 'Enviar arquivos' (upload icon).

@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a profile header with an avatar, name, two badges, a 'Seguir' button, a 'Mensagem' button with an icon, an icon-only more-options button and a row of three stats.

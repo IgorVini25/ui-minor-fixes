@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a table footer with 'Anterior', page buttons 1 to 5, 'Próxima', a rows-per-page select and an 'Exportar' button with a download icon.
