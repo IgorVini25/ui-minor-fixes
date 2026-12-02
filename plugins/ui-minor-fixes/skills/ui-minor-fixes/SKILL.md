@@ -13,13 +13,15 @@ Scope: tiny, local defects. It is not a redesign, a style guide, or an accessibi
 
 When you write buttons, icons or button rows, write them so the defects below never appear. This does not replace the audit.
 
-- Short labels: `white-space: nowrap`. Rows of buttons: `display: flex; gap`. If the row does not fit at 320 px, stack all its buttons (`flex-direction: column` under a narrow breakpoint, or `flex: 1 1 100%` on each); never `flex-wrap` a short row, because it drops one button alone onto the next line.
+- Short labels: `white-space: nowrap`. Rows of buttons: `display: flex; gap`.
+- **Every row with `nowrap` labels needs a narrow-screen plan.** Add up its labels, paddings, icon-only buttons and gaps; if the total can pass about 288 px (a 320 px screen minus margins), add a `@media (max-width: 400px)` rule that stacks the whole row (`flex-direction: column`, buttons `width: 100%`). Never `flex-wrap` a short row: it drops one button alone onto the next line.
+- A text field sharing a row with buttons gets `flex: 1 1 160px; min-width: 0`; on narrow screens put the buttons on their own line rather than let the field shrink below about 120 px.
 - Buttons: `display: inline-flex; align-items: center; justify-content: center; gap`, a shared `min-height` and padding, and the same border width on every variant (transparent border on filled ones).
 - Icons: size in `em` (about `1.1em`), `flex-shrink: 0`; never a fixed px that ignores the font size.
 - Rings and pseudo-elements: `outline-offset` and `border-radius` that match the border box; no thin absolutely positioned decorations over a border.
 - Reuse the project's existing button component or tokens instead of writing new button CSS.
 
-After the screen is built, run the workflow below.
+After the screen is built, run the workflow below. If this environment cannot run a browser or Node, do not keep trying: apply the rules above, re-read the CSS against them once, and say in the final answer that the rendered audit was not run.
 
 ## Workflow
 
@@ -35,14 +37,15 @@ After the screen is built, run the workflow below.
 
 | Defect | Signal | Typical fix |
 |---|---|---|
-| Button text wraps or is clipped | Text has more than one line while siblings have one; `scrollWidth > clientWidth` | `white-space: nowrap` on short labels, allow the control to grow (`min-width: max-content`), or let the row wrap (`flex-wrap: wrap; gap`) instead of squeezing one item |
-| Single item dropped to the next line | Last flex child has a larger `offsetTop` than the others by about one control height | Same as above; decide deliberately between stacking all items full-width or keeping one row |
+| Button text wraps or is clipped | Text has more than one line while siblings have one; `scrollWidth > clientWidth` | `white-space: nowrap` on short labels, allow the control to grow (`min-width: max-content`), or stack the whole row on narrow screens instead of squeezing one item |
+| Single item dropped to the next line (`orphan-item`) | A row of 2+ buttons leaves exactly one button alone on a second line (grids are skipped) | Stack all items full-width on narrow screens, or keep one row; never let one button drop alone |
 | Text/icon not centered | Center of the content differs from the center of the element by more than 2 px | `display: inline-flex; align-items: center; justify-content: center; gap`; remove asymmetric padding or fixed line-height tricks |
-| Icon too small or too big for its label | Icon height under 0.8x or over 1.8x the font size, or under 14 px | Size icons in `em` (e.g. `1.1em`), not px; keep `flex-shrink: 0` |
-| Buttons in one row with different sizes | Same row (tops within 2 px), heights differ by more than 2 px, or widths differ without a reason | Same `min-height`, same padding, same `box-sizing`; make variants (primary/outline) share a border width (use a transparent border on the filled one) |
+| Icon too small or too big for its label | Icon height under 0.8x or over 1.8x the label's font size (icon-only buttons and photos are skipped) | Size icons in `em` (e.g. `1.1em`), not px; keep `flex-shrink: 0` |
+| Buttons in one row with different sizes | Same row (tops within 4 px), heights differ by more than 4 px, or widths differ without a reason | Same `min-height`, same padding, same `box-sizing`; make variants (primary/outline) share a border width (use a transparent border on the filled one) |
 | Hairline over a border | Thin absolutely positioned pseudo-element, `outline`/`box-shadow` ring that does not follow `border-radius` or is offset from the border box, or a child poking out of the parent | Remove or align the pseudo-element, set `outline-offset`, match `border-radius`, use `overflow: clip` only if the overflow is not intentional |
 | Button sticks out of its card or off the screen (`outside-container`, `outside-viewport`) | Button box passes the edge of the nearest clipping or bordered parent, or the viewport width, often at 320-360 px | Let the row wrap or stack, `min-width: 0` on flex children, shorter label; check at 320, 340 and 360 px |
 | Text cut without an ellipsis (`clipped-text`) | `overflow: hidden` element whose text is wider than the box and has no `text-overflow: ellipsis` | Allow wrapping, widen the box, or add the ellipsis on purpose |
+| Text field squeezed by buttons (`squeezed-input`) | A text input or textarea narrower than 100 px, usually in a row with buttons | `flex: 1 1 160px; min-width: 0` on the field; move the buttons to their own line on narrow screens |
 | Elements on top of each other (`overlap`) | Two absolute/fixed elements whose boxes intersect (a notice under a map button) | Move one, or give them a shared layout (flex/grid) instead of independent offsets |
 | Clipped focus ring or shadow | Ring is cut off by a parent with `overflow: hidden` | Add padding to the parent or move the ring inward with `outline-offset: -2px` |
 
@@ -57,5 +60,5 @@ Also look at, by eye, in the crops: uneven padding between a label and its icon,
 - Prefer relative units (`em`, `rem`, `%`, `min-height`) over per-breakpoint pixel patches.
 - If the project uses a component library or design tokens, fix the shared component or token, not each call site.
 - If the script returns an empty list, that is not proof the screen is fine: check `scanned`, and still look at the screenshots. The script cannot see everything (it did not catch a button sticking out of a card until `outside-container` was added), so measure suspicious elements by hand too.
-- Ignore findings that are deliberate: a badge on an icon button (`child-outside`), text truncated with an ellipsis, a grid with a short last row.
+- The script already skips what is usually deliberate: counter badges on icon buttons, text truncated with an ellipsis, a short last row in a grid, a last button that spans the full row, hidden layers. If something deliberate is still flagged, say why and leave it.
 - Final report: a table of findings (before/after), what was left untouched, and the viewports tested.
