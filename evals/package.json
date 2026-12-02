@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Harness de testes do ui-minor-fixes (nao faz parte do plugin)",
+  "dependencies": { "playwright": "1.49.1" }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings (fixture with seeded defects)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 0; padding: 24px; background: #f6f7f9; color: #1c2230; }
+  section { background: #fff; border: 1px solid #dde1e8; border-radius: 12px; padding: 16px; margin: 0 0 16px; max-width: 640px; }
+  h2 { font-size: 14px; margin: 0 0 12px; color: #5a6475; font-weight: 600; }
+  .btn { font: inherit; border: 1px solid #2b5cff; background: #2b5cff; color: #fff; border-radius: 8px; cursor: pointer; }
+  .btn.ghost { background: #fff; color: #2b5cff; }
+  .ok { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 40px; padding: 0 16px; white-space: nowrap; }
+  .ok svg { width: 1.1em; height: 1.1em; flex-shrink: 0; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* ---- seeded defects (one per section) ---- */
+  #d-wrap { width: 90px; padding: 8px 12px; }                                   /* label wraps to 2 lines */
+  #d-overflow { width: 80px; white-space: nowrap; overflow: hidden; padding: 8px 12px; } /* label clipped */
+  #d-offcenter { display: block; width: 180px; padding: 10px 0 10px 56px; text-align: center; } /* content shifted */
+  #d-icon { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; }
+  #d-icon svg { width: 10px; height: 10px; }                                    /* icon far smaller than text */
+  #d-hairline { position: relative; padding: 10px 16px; }
+  #d-hairline::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 1px; background: #fff; } /* hairline over the border */
+  #d-child { position: relative; padding: 10px 16px; }
+  #d-child .badge { position: absolute; top: -8px; right: -14px; background: #e5484d; color: #fff; font-size: 11px; border-radius: 10px; padding: 1px 6px; } /* pokes out */
+  #d-sibling { display: flex; gap: 8px; align-items: flex-start; }
+  #d-sibling .btn { padding: 0 16px; }                                          /* heights differ: 40 vs 52 */
+  #d-orphan { display: flex; flex-wrap: wrap; gap: 8px; width: 300px; }
+  #d-orphan .btn { width: 120px; min-height: 40px; }                            /* third one drops to a new row */
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<section><h2>Defect: wrapped label</h2>
+  <button class="btn" id="d-wrap">Salvar alterações</button></section>
+
+<section><h2>Defect: clipped label</h2>
+  <button class="btn" id="d-overflow">Exportar relatório completo</button></section>
+
+<section><h2>Defect: off-center content</h2>
+  <button class="btn" id="d-offcenter">Continuar</button></section>
+
+<section><h2>Defect: icon too small</h2>
+  <button class="btn" id="d-icon"><svg><use href="#i"/></svg>Adicionar</button></section>
+
+<section><h2>Defect: hairline over border</h2>
+  <button class="btn ghost" id="d-hairline">Cancelar</button></section>
+
+<section><h2>Defect: child outside button</h2>
+  <button class="btn" id="d-child">Notificações<span class="badge">12</span></button></section>
+
+<section><h2>Defect: siblings with different heights</h2>
+  <div id="d-sibling">
+    <button class="btn" style="min-height:40px">Voltar</button>
+    <button class="btn" style="min-height:52px">Continuar</button>
+  </div></section>
+
+<section><h2>Defect: orphan button on its own row</h2>
+  <div id="d-orphan">
+    <button class="btn">Dia</button>
+    <button class="btn">Semana</button>
+    <button class="btn">Mês</button>
+  </div></section>
+
+<section><h2>Controls (no defects expected)</h2>
+  <div class="row" id="c-row">
+    <button class="btn ok" id="c-primary"><svg><use href="#i"/></svg>Salvar</button>
+    <button class="btn ghost ok" id="c-outline">Cancelar</button>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn ghost ok" id="c-icon"><svg><use href="#i"/></svg>Novo item</button></div></section>
+
+</body>
+</html>

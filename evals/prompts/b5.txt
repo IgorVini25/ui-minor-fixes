@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a dashboard header with a segmented filter (Dia, Semana, Mês, Ano), a 'Novo relatório' button with a plus icon, an icon-only notifications button with a count badge, and a user menu button.

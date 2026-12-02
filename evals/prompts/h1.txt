@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: an account settings page with a 'Salvar alterações' button, a 'Restaurar padrões' outline button, a danger 'Excluir conta' button with a trash icon, and a 'Sair' button.

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 0; padding: 24px; background: #f6f7f9; color: #1c2230; }
+  section { background: #fff; border: 1px solid #dde1e8; border-radius: 12px; padding: 16px; margin: 0 0 16px; max-width: 640px; }
+  h2 { font-size: 14px; margin: 0 0 12px; color: #5a6475; font-weight: 600; }
+  .btn { font: inherit; border: 1px solid #2b5cff; background: #2b5cff; color: #fff; border-radius: 8px; cursor: pointer; }
+  .btn.ghost { background: #fff; color: #2b5cff; }
+  .ok { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 40px; padding: 0 16px; white-space: nowrap; }
+  .ok svg { width: 1.1em; height: 1.1em; flex-shrink: 0; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  
+  #s1 { width: 90px; padding: 8px 12px; }                                   
+  #s2 { width: 80px; white-space: nowrap; overflow: hidden; padding: 8px 12px; } 
+  #s3 { display: block; width: 180px; padding: 10px 0 10px 56px; text-align: center; } 
+  #s4 { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; }
+  #s4 svg { width: 10px; height: 10px; }                                    
+  #s5 { position: relative; padding: 10px 16px; }
+  #s5::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 1px; background: #fff; } 
+  #s6 { position: relative; padding: 10px 16px; }
+  #s6 .badge { position: absolute; top: -8px; right: -14px; background: #e5484d; color: #fff; font-size: 11px; border-radius: 10px; padding: 1px 6px; } 
+  #s7 { display: flex; gap: 8px; align-items: flex-start; }
+  #s7 .btn { padding: 0 16px; }                                          
+  #s8 { display: flex; flex-wrap: wrap; gap: 8px; width: 300px; }
+  #s8 .btn { width: 120px; min-height: 40px; }                            
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<section><h2>Section 1</h2>
+  <button class="btn" id="s1">Salvar alterações</button></section>
+
+<section><h2>Section 2</h2>
+  <button class="btn" id="s2">Exportar relatório completo</button></section>
+
+<section><h2>Section 3</h2>
+  <button class="btn" id="s3">Continuar</button></section>
+
+<section><h2>Section 4</h2>
+  <button class="btn" id="s4"><svg><use href="#i"/></svg>Adicionar</button></section>
+
+<section><h2>Section 5</h2>
+  <button class="btn ghost" id="s5">Cancelar</button></section>
+
+<section><h2>Section 6</h2>
+  <button class="btn" id="s6">Notificações<span class="badge">12</span></button></section>
+
+<section><h2>Section 7</h2>
+  <div id="s7">
+    <button class="btn" style="min-height:40px">Voltar</button>
+    <button class="btn" style="min-height:52px">Continuar</button>
+  </div></section>
+
+<section><h2>Section 8</h2>
+  <div id="s8">
+    <button class="btn">Dia</button>
+    <button class="btn">Semana</button>
+    <button class="btn">Mês</button>
+  </div></section>
+
+<section><h2>Section 9</h2>
+  <div class="row" id="k-row">
+    <button class="btn ok" id="k1"><svg><use href="#i"/></svg>Salvar</button>
+    <button class="btn ghost ok" id="k2">Cancelar</button>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn ghost ok" id="k3"><svg><use href="#i"/></svg>Novo item</button></div></section>
+
+</body>
+</html>

@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a data table of 5 users with icon-only 'Editar' and 'Excluir' buttons on each row, plus a bulk action bar above it with 'Exportar CSV', 'Arquivar' and 'Novo usuário' (plus icon) buttons.

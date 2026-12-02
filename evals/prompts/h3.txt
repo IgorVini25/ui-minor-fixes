@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: an onboarding card with a 3-step progress indicator, 'Anterior' and 'Próximo' buttons, a 'Pular' text button, and a final 'Começar a usar' call-to-action with an arrow icon.

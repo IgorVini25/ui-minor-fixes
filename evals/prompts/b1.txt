@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a login screen with e-mail and password fields, a primary 'Entrar' button, an outline 'Criar conta' button, a 'Entrar com Google' button with an icon, and an 'Esqueci minha senha' link.
