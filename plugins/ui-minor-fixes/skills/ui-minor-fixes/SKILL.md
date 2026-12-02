@@ -1,6 +1,6 @@
 ---
 name: ui-minor-fixes
-description: Find and fix small UI/UX defects (wrapped or off-center button text, tiny icons, mismatched button sizes, stray hairlines over borders) by measuring a rendered page at several viewport widths. Use before writing any HTML/CSS or UI component (screens, pages, forms, nav bars, app bars, toolbars, cards, dialogs, menus, buttons, icons), after building or changing a screen, or when asked to polish, QA, or "check the details" of a screen.
+description: Find and fix small UI/UX defects (wrapped or off-center button text, tiny icons, mismatched button sizes, stray hairlines over borders) by measuring a rendered page at several viewport widths. Use before writing any HTML/CSS or UI component (screens, pages, forms, nav bars, app bars, toolbars, cards, dialogs, menus, buttons, icons), after building or changing a screen, or when asked to polish, QA, or "check the details" of a screen. Scale the effort: a small edit only gets the writing rules; the rendered audit is for new or reworked screens, or when asked.
 ---
 
 # UI minor fixes
@@ -8,6 +8,14 @@ description: Find and fix small UI/UX defects (wrapped or off-center button text
 Small layout defects are easy to miss when reading code and obvious when looking at the screen. This skill finds them by **rendering the page, measuring it, and looking at crops**, never by guessing from the source alone.
 
 Scope: tiny, local defects. It is not a redesign, a style guide, or an accessibility audit. Do not change colors, fonts, spacing scale or layout structure unless a defect requires it.
+
+## How much to do
+
+Match the effort to the change. The user's task comes first; this skill must not turn a quick fix into a long session.
+
+- **Small edit** (a label, a color, an attribute, a prop, a bug fix, one tweak to an existing component): apply the rules below to the lines you touch, then finish. Do not render, measure or take screenshots. If the edit could break the layout (a much longer label in a row of buttons, a new button in a row), say so in one line and offer a narrow-screen check; do not run it.
+- **New screen or component, a layout change, or a request to polish, QA or check the details**: follow the rules while writing, then run the workflow below.
+- Never install a browser, start a dev server or write a test harness only for this skill unless the user asked for a QA/polish. If nothing can render the page cheaply, skip the audit and say so.
 
 ## While building (prevention)
 
@@ -21,13 +29,13 @@ When you write buttons, icons or button rows, write them so the defects below ne
 - Rings and pseudo-elements: `outline-offset` and `border-radius` that match the border box; no thin absolutely positioned decorations over a border.
 - Reuse the project's existing button component or tokens instead of writing new button CSS.
 
-After the screen is built, run the workflow below. If this environment cannot run a browser or Node, do not keep trying: apply the rules above, re-read the CSS against them once, and say in the final answer that the rendered audit was not run.
+After a new or reworked screen is built, run the workflow below (not after a small edit; see "How much to do"). If this environment cannot run a browser or Node, do not keep trying: apply the rules above, re-read the CSS against them once, and say in the final answer that the rendered audit was not run.
 
 ## Workflow
 
 1. **Get the page rendering.** Use the project's dev server, or a static file. Playwright (Chromium) is the default tool.
 2. **Pick viewports.** At minimum 320, 375, 768 and 1280 px wide. Add the widths where the project's own breakpoints switch (a defect often appears just above or below one).
-3. **Run the audit script** `scripts/audit.js` (next to this file) with `page.evaluate` at each viewport, on each important screen and each important state (default, hover, focus, loading, error, long text, open modal/menu).
+3. **Run the audit script** `scripts/audit.js` (next to this file) with `page.evaluate` at each viewport, on the screens you built or changed (not the whole app), in the states that change their layout (long text, error, open modal/menu).
    The script returns `{ scanned, findings }`. **Read `scanned` first** (`title`, `url`, `buttons`, `width`): if it is not the screen you meant (a login page after the session expired, an empty state) or `buttons` is 0, the empty list means nothing; fix the setup and run again.
 4. **Look at every finding.** Take an element screenshot with ~16 px padding for each flagged element and view it. Discard false positives. Keep a short list: selector, viewport, defect, evidence (measured numbers).
 5. **Fix at the root.** Prefer a fix that holds for all widths over a per-width patch (see the table below).

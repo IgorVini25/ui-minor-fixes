@@ -1,0 +1,1 @@
+Edit index.html in the current directory: rename the 'Novo cliente' button to 'Adicionar cliente'.

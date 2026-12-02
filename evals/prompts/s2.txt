@@ -1,0 +1,1 @@
+Edit index.html in the current directory: change the search field placeholder to 'Pesquisar por nome ou CNPJ…'.

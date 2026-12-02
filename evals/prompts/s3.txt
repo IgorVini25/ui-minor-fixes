@@ -1,0 +1,1 @@
+Edit index.html in the current directory: the 'Período' filter button should say 'Data' instead.

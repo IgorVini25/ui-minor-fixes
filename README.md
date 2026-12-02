@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.5.0-111111?style=flat-square" alt="Version 0.5.0">
+  <img src="https://img.shields.io/badge/version-0.6.0-111111?style=flat-square" alt="Version 0.6.0">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-111111?style=flat-square" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/needs-Playwright-111111?style=flat-square" alt="Needs Playwright">
   <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
@@ -147,7 +147,7 @@ Without measurements the agent reads its own CSS and agrees with it. This skill 
 
 ## Status
 
-Early version (v0.5.0). Thresholds in `scripts/audit.js` may need tuning for your UI. Issues and false-positive reports are welcome.
+Early version (v0.6.0). Thresholds in `scripts/audit.js` may need tuning for your UI. Issues and false-positive reports are welcome.
 
 ## License
 
