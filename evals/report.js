@@ -64,6 +64,27 @@ const real = fs.existsSync(R('real-projects-summary.json')) ? JSON.parse(fs.read
 const fixC = read('runs/fix-measure.jsonl');
 const fixIn = fixC.find((r) => norm(r.file).endsWith('fixtures/blind.html'));
 const fixArm = (a) => fixC.filter((r) => norm(r.file).includes(`runs/fix/${a}-`)).map((r) => r.defects);
+// pequenas edições: custo, tempo, turnos, se abriu navegador, se a edição pedida foi feita, defeitos depois
+const checks = { s1: /Adicionar cliente/, s2: /Pesquisar por nome ou CNPJ/, s3: />\s*Data\s*</, s4: /aria-label="Buscar clientes"/i, s5: /#0a7d4f/i };
+function small(dir, arm, measure) {
+  const d = R(path.join('runs', dir, arm)), o = { n: 0, cost: 0, ms: 0, turns: 0, browser: 0, done: 0, defects: [] };
+  if (!fs.existsSync(d)) return o;
+  const m = fs.existsSync(R(measure)) ? read(measure) : [];
+  for (const run of fs.readdirSync(d)) {
+    const lines = fs.readFileSync(path.join(d, run, 'log.jsonl'), 'utf8').split('\n');
+    const res = lines.map((l) => { try { return JSON.parse(l); } catch { return null; } }).find((j) => j && j.type === 'result');
+    if (!res || res.is_error) continue;
+    o.n++; o.cost += res.total_cost_usd || 0; o.ms += res.duration_ms || 0; o.turns += res.num_turns || 0;
+    if (lines.some((l) => l.includes('"tool_use"') && /playwright|chromium/i.test(l))) o.browser++;
+    if (checks[run.split('-')[0]].test(fs.readFileSync(path.join(d, run, 'index.html'), 'utf8'))) o.done++;
+    const r = m.find((x) => norm(x.file).includes(`runs/${dir}/${arm}/${run}/`)); if (r) o.defects.push(r.defects);
+  }
+  return o;
+}
+const smallRow = (label, o) => o.n
+  ? `| ${label} | ${o.n} | $${(o.cost / o.n).toFixed(3)} | ${(o.ms / o.n / 1000).toFixed(0)}s | ${(o.turns / o.n).toFixed(1)} | ${o.browser}/${o.n} | ${o.done}/${o.n} | ${o.defects.length ? mean(o.defects).toFixed(2) : '-'} |`
+  : `| ${label} | (no data) |||||||`;
+const nonui7 = cost('r7-nonui', 'plugin');
 const nonui = cost('r3-nonui', 'plugin'), nonui5 = cost('r5-nonui', 'plugin'), x01 = cost('r5-x01', 'plugin');
 
 const md = `# Measured results
@@ -100,23 +121,35 @@ ${row('Round 3 dev, 10 prompts, v0.3, full', 'runs/r3-full-measure.jsonl', 'r3-f
 ${row('Round 3 dev, v0.4 (1 run per prompt) vs. same no-plugin runs', 'runs/r3-prev-measure.jsonl', 'r3-prev', 'base', 'plugin', { measure: 'runs/r3-prev-v04-measure.jsonl', dir: 'r3-prev-v04' })}
 ${row('Round 3 held-out (x), 6 prompts, v0.4, prevention', 'runs/r3x-prev-measure.jsonl', 'r3x-prev', 'base', 'plugin')}
 ${row('Round 3 held-out (x), 6 prompts, v0.4, full', 'runs/r3x-full-measure.jsonl', 'r3x-full', 'base', 'plugin')}
-${row('**Round 5 held-out (y), 6 new prompts, v0.5, prevention**', 'runs/r5y-prev-measure.jsonl', 'r5y-prev', 'base', 'plugin')}
-${row('**Round 5 held-out (y), 6 new prompts, v0.5, full**', 'runs/r5y-full-measure.jsonl', 'r5y-full', 'base', 'plugin')}
+${row('Round 5 held-out (y), 6 prompts, v0.5, prevention', 'runs/r5y-prev-measure.jsonl', 'r5y-prev', 'base', 'plugin')}
+${row('Round 5 held-out (y), 6 prompts, v0.5, full', 'runs/r5y-full-measure.jsonl', 'r5y-full', 'base', 'plugin')}
+${row('**Round 7 held-out (z), 6 new prompts, v0.6.1, prevention**', 'runs/r7z-prev-measure.jsonl', 'r7z-prev', 'base', 'plugin')}
+${row('**Round 7 held-out (z), 6 new prompts, v0.6.1, full**', 'runs/r7z-full-measure.jsonl', 'r7z-full', 'base', 'plugin')}
 
-Held-out rows were not looked at until the skill version was final. After the x round, its results drove the two v0.5 changes: the detector now skips inputs with \`maxlength\` up to 4 (the 6 one-digit code fields of one x prompt were all flagged, in both arms), and the description was widened because the skill never loaded for one x prompt (a bottom nav bar). The x rows above are re-scored with the v0.5 detector, so treat them as dev data now; the y prompts were written before those changes. One more detector fix came from the y round: a counter badge ("3") inside an icon button made the button look labeled, so its icon was compared with the badge's font (flagged in both arms). The y prompts also turned out easy: without the plugin the agent already built almost clean screens, so that round shows little difference. With v0.5 the skill loaded in ${x01.fired}/${x01.n} runs of that nav-bar prompt (it was 0/3 with v0.4). In *full* mode the plugin arm runs this same detector while working, so it is partly optimizing the metric; the blind labels and the miss check above are the guard against that.
+Held-out rows were not looked at until the skill version was final. After the x round, its results drove the two v0.5 changes: the detector now skips inputs with \`maxlength\` up to 4 (the 6 one-digit code fields of one x prompt were all flagged, in both arms), and the description was widened because the skill never loaded for one x prompt (a bottom nav bar). The x rows above are re-scored with the v0.5 detector, so treat them as dev data now; the y prompts were written before those changes. One more detector fix came from the y round: a counter badge ("3") inside an icon button made the button look labeled, so its icon was compared with the badge's font (flagged in both arms). The y prompts also turned out easy: without the plugin the agent already built almost clean screens, so that round shows little difference. The z prompts were written to be harder (long button labels, crowded toolbars, button rows next to a field), and still the no-plugin arm built 30/30 clean screens; spot checks at 320 px confirmed it (rows stacked correctly). With this model, the gain shows on the earlier rounds, not on the last two. The z round also produced one more detector fix: a wrapper with \`display: contents\` has no box, but the CSS still lists its border, so the buttons inside were reported as sticking out of it (one plugin screen, all icon buttons of a toolbar). With v0.5 the skill loaded in ${x01.fired}/${x01.n} runs of that nav-bar prompt (it was 0/3 with v0.4). In *full* mode the plugin arm runs this same detector while working, so it is partly optimizing the metric; the blind labels and the miss check above are the guard against that.
 
-## 3. Polishing an existing screen
+## 3. Small edits to an existing screen
+
+A finished screen and a one-line request (rename a button, change a placeholder, a filter label, an \`aria-label\`, the primary colour), 5 requests x 2 runs, Playwright available to every arm. v0.6 added "match the effort to the change": small edits get the writing rules only, no rendered audit. "Edit done" checks that the requested change is in the file.
+
+| Arm | runs | cost | time | turns | opened a browser | edit done | defects after |
+|---|---|---|---|---|---|---|---|
+${smallRow('no plugin', small('r7-small', 'base', 'runs/r7-small-measure.jsonl'))}
+${smallRow('v0.5', small('r7-small-v05', 'plugin', 'runs/r7-small-v05-measure.jsonl'))}
+${smallRow('**v0.6.1**', small('r7-small', 'plugin', 'runs/r7-small-measure.jsonl'))}
+
+## 4. Polishing an existing screen
 
 A screen with ${fixIn ? fixIn.defects : '?'} defects (blind version, no hints in ids or comments), "polish the small UI details", 3 runs per arm, both arms with Playwright:
 defects left ${JSON.stringify(fixArm('base'))} without the plugin vs. ${JSON.stringify(fixArm('plugin'))} with it. **No measurable difference.**
 
-## 4. Not firing where it should not
+## 5. Not firing where it should not
 
-With the plugin loaded, non-UI tasks (Python script, SQL schema, README, JSON config, bash script; v0.5 adds a Node CLI script and a CI workflow) x 2 runs: **the skill fired ${nonui.fired}/${nonui.n} times with v0.4 and ${nonui5.fired}/${nonui5.n} with v0.5's wider description.**
+With the plugin loaded, non-UI tasks (Python script, SQL schema, README, JSON config, bash script; v0.5 adds a Node CLI script and a CI workflow) x 2 runs: **the skill fired ${nonui.fired}/${nonui.n} times with v0.4, ${nonui5.fired}/${nonui5.n} with v0.5 and ${nonui7.fired}/${nonui7.n} with v0.6.1.**
 
-## 5. Real projects (read-only)
+## 6. Real projects (read-only)
 
-${real ? `${real.projects} local projects, ${real.pages} static pages audited at 320/375/768/1280 px without changing any file. ${real.redirected} pages (${Math.round((100 * real.redirected) / real.pages)}%) redirected to a login screen, so the intended screen was not audited (\`scanned\` reports this). ${real.withFindings} pages had findings, ${real.findings} in total: ${Object.entries(real.types).map(([t, n]) => `${t} ${n}`).join(', ')}. Project names are withheld. Audited with the v0.4 detector; v0.5 only adds the \`maxlength\` skip and the badge fix.` : 'Not included.'}
+${real ? `${real.projects} local projects, ${real.pages} static pages audited at 320/375/768/1280 px without changing any file. ${real.redirected} pages (${Math.round((100 * real.redirected) / real.pages)}%) redirected to a login screen, so the intended screen was not audited (\`scanned\` reports this). ${real.withFindings} pages had findings, ${real.findings} in total: ${Object.entries(real.types).map(([t, n]) => `${t} ${n}`).join(', ')}. Project names are withheld. Audited with the v0.4 detector; later versions only add three false-alarm skips (\`maxlength\`, counter badges, \`display: contents\`).` : 'Not included.'}
 
 ## Limits
 

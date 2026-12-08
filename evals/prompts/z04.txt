@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a newsletter subscription band with a heading, an e-mail input with an 'Inscrever-se gratuitamente' button on the same line, and a 'Ver edições anteriores' link button.

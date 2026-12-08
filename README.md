@@ -11,15 +11,15 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.6.1-111111?style=flat-square" alt="Version 0.6.1">
+  <img src="https://img.shields.io/badge/version-0.6.2-111111?style=flat-square" alt="Version 0.6.2">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-111111?style=flat-square" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/needs-Playwright-111111?style=flat-square" alt="Needs Playwright">
   <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
 </p>
 
 <p align="center">
-  <strong>15 → 2 small UI defects on 69 new screens &middot; 0 of 24 false triggers on non-UI tasks &middot; +$0.03–0.07 per run</strong><br>
-  <sub>Three held-out rounds (prompts written after each skill version was frozen), Claude Sonnet 5.5, plugin on vs. off: 6 prompts better, 21 tied, 0 worse.
+  <strong>15 → 2 small UI defects on 99 new screens &middot; 0 of 38 false triggers on non-UI tasks &middot; small edits stay small</strong><br>
+  <sub>Four held-out rounds (prompts written after each skill version was frozen), Claude Sonnet 5.5, plugin on vs. off: 6 prompts better, 33 tied, 0 worse. In the last two rounds the agent already built clean screens without the plugin.
   Small samples: read it as direction, not proof. <a href="evals/RESULTS.md">Full results</a> &middot; <a href="evals/">reproduce them</a>.</sub>
 </p>
 
@@ -107,16 +107,20 @@ Measured with headless Claude Code sessions (Claude Sonnet 5.5) building single-
 | x, v0.4, **full** (agent can also run Playwright) | 0.17 → **0.00** | 10/12 → **12/12** | 1 / 5 / 0 | +$0.07, +18 s |
 | y, v0.5, prevention | 0.06 → **0.00** | 17/18 → **18/18** | 1 / 5 / 0 | +$0.04, +10 s |
 | y, v0.5, full | 0.00 → 0.00 | 12/12 → 12/12 | 0 / 6 / 0 | +$0.06, +14 s |
+| z, v0.6.1, prevention | 0.00 → 0.00 | 18/18 → 18/18 | 0 / 6 / 0 | +$0.03, +5 s |
+| z, v0.6.1, full | 0.00 → 0.00 | 12/12 → 12/12 | 0 / 6 / 0 | +$0.03, +2 s |
 
-The y prompts turned out easy: without the plugin the agent already built almost clean screens, so that round mostly confirms v0.5 does no harm. The x rows are re-scored with the v0.5 detector, whose two false-alarm fixes came from looking at x and y (they apply to both arms).
+The y and z rounds show no difference: without the plugin the agent already built clean screens, even on the z prompts, which were written to be harder (long labels, crowded toolbars). Spot checks at 320 px confirmed those screens are clean. So with this model the gain shows on the earlier rounds; on the last two the plugin mostly shows it does no harm. All rows are re-scored with the current detector, whose three latest false-alarm fixes came from looking at x, y and z (they apply to both arms).
+
+**Small edits stay small (v0.6):** on 10 one-line requests to a finished screen (rename a button, change a colour...), the agent with v0.6.1 never opened a browser (0/10, v0.5: 2/10), took the same time as without the plugin (6 s) and made every requested edit.
 
 **The detector itself:**
 
-- Finds 13/13 seeded defects; flags 0 of 40 elements in the deliberate-pattern controls.
+- Finds 13/13 seeded defects; flags 0 of 41 elements in the deliberate-pattern controls.
 - In a blind labeling of 115 findings, precision went from 71% to **94%** after the false-alarm fixes, and it still catches all 76 real defects. That figure is in-sample, since the fixes were made looking at these labels.
 - Of 12 screens it called clean, 3 had a visible defect it missed (one is now detected). An empty report is not proof that a screen is fine.
 
-**Triggering:** the skill loaded in 18/18 held-out prevention runs with v0.5, up from 14/18 with v0.4. The one prompt it skipped before, a bottom nav bar, now loads it 3/3. It fired **0/24** times on non-UI tasks (Python, SQL, README, JSON, bash, a Node CLI, a CI workflow).
+**Triggering:** the skill loaded in 18/18 held-out prevention runs with v0.5, up from 14/18 with v0.4. The one prompt it skipped before, a bottom nav bar, now loads it 3/3. It fired **0/38** times on non-UI tasks (Python, SQL, README, JSON, bash, a Node CLI, a CI workflow).
 
 **What it does not do (yet):** polishing an existing screen shows **no measurable gain**. With or without the plugin, the agent fixed all 8 seeded defects.
 
@@ -152,7 +156,7 @@ Without measurements the agent reads its own CSS and agrees with it. This skill 
 
 ## Status
 
-Early version (v0.6.1). Thresholds in `scripts/audit.js` may need tuning for your UI. Issues and false-positive reports are welcome.
+Early version (v0.6.2). Thresholds in `scripts/audit.js` may need tuning for your UI. Issues and false-positive reports are welcome.
 
 ## License
 

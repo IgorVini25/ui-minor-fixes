@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a product card grid with four cards, each with a photo area, name, price, a rating with stars, an 'Adicionar ao carrinho' button with a cart icon and a heart icon button for favorites.

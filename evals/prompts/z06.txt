@@ -1,0 +1,1 @@
+Create a single self-contained file named index.html (inline CSS only, no external resources, no JavaScript needed). Write it in the current directory. UI text in Portuguese. Screen: a step wizard footer with 'Voltar', 'Salvar rascunho' and 'Continuar para pagamento' buttons, and a progress indicator 'Etapa 2 de 4' above them.
