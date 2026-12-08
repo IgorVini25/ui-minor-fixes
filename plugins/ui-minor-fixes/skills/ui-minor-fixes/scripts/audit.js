@@ -37,6 +37,7 @@
   const boxOf = (el) => {
     for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
       const s = getComputedStyle(p);
+      if (s.display === 'contents') continue; // no box of its own, even if the CSS still lists a border
       if (/auto|scroll/.test(s.overflowX)) return { scroll: true };
       if (/hidden|clip/.test(s.overflowX) || parseFloat(s.borderLeftWidth) + parseFloat(s.borderRightWidth) > 0 || s.boxShadow !== 'none')
         return { box: p };
