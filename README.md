@@ -1,4 +1,9 @@
-<h1 align="center">ui-minor-fixes</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" width="420" alt="ui-minor-fixes">
+  </picture>
+</h1>
 
 <p align="center">
   <em>The button label that wraps at 320 px. The icon 3 px too small. The card that a button pokes out of.<br>
