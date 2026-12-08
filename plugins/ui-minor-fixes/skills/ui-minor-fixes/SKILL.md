@@ -1,6 +1,6 @@
 ---
 name: ui-minor-fixes
-description: Find and fix small UI/UX defects (wrapped or off-center button text, tiny icons, mismatched button sizes, stray hairlines over borders) by measuring a rendered page at several viewport widths. Use before writing any HTML/CSS or UI component (screens, pages, forms, nav bars, app bars, toolbars, cards, dialogs, menus, buttons, icons), after building or changing a screen, or when asked to polish, QA, or "check the details" of a screen. Scale the effort: a small edit only gets the writing rules; the rendered audit is for new or reworked screens, or when asked.
+description: Find and fix small UI/UX defects (wrapped or off-center button text, tiny icons, mismatched button sizes, stray hairlines over borders) by measuring a rendered page at several viewport widths. Use before writing any HTML/CSS or UI component (screens, pages, forms, nav bars, app bars, toolbars, cards, dialogs, menus, buttons, icons), after building or changing a screen, or when asked to polish, QA, or "check the details" of a screen. Scale the effort, so a small edit only gets the writing rules; the rendered audit is for new or reworked screens, or when asked.
 ---
 
 # UI minor fixes
