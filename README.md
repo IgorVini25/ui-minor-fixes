@@ -11,14 +11,14 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.6.2-111111?style=flat-square" alt="Version 0.6.2">
+  <img src="https://img.shields.io/badge/version-0.7.0-111111?style=flat-square" alt="Version 0.7.0">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-111111?style=flat-square" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/needs-Playwright-111111?style=flat-square" alt="Needs Playwright">
   <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
 </p>
 
 <p align="center">
-  <strong>Finds 13/13 seeded defects &middot; 94% precision on blind-labeled findings &middot; 114 issues found in 18 real projects &middot; 0 of 38 false triggers</strong><br>
+  <strong>Finds 14/14 seeded defects &middot; 94% precision on blind-labeled findings &middot; 114 issues found in 18 real projects &middot; 0 of 38 false triggers</strong><br>
   <sub>Measured with Claude Sonnet 5.5. <a href="evals/RESULTS.md">Full results</a> &middot; <a href="evals/">reproduce them</a>.</sub>
 </p>
 
@@ -98,7 +98,7 @@ Deliberate patterns are skipped: counter badges on icon buttons, ellipsis trunca
 
 ## Numbers
 
-Measured with headless Claude Code sessions (Claude Sonnet 5.5), plugin loaded vs. not loaded, scored by `audit.js` at 320, 375, 768 and 1280 px.
+Measured with headless Claude Code sessions (Claude Sonnet 5.5), plugin loaded vs. not loaded, scored by `audit.js` at 320, 375, 768, 1024, 1152 and 1280 px.
 
 ### Building new screens
 
@@ -136,7 +136,7 @@ Blind labeling of 115 findings from generated screens and real projects (crops s
 | `sibling-height` | 0 | 3 | 0 | - |
 | **All** | **76** | **31** | **5** | **94%** |
 
-Precision went from 71% to 94%; the 94% is in-sample (the fixes were made looking at these labels). It also finds 13/13 seeded defects and flags 0 of 41 deliberate-pattern controls, but it is a floor: 3 of 12 screens it called clean had a visible defect it missed.
+Precision went from 71% to 94%; the 94% is in-sample (the fixes were made looking at these labels). It also finds 14/14 seeded defects and flags 0 of 41 deliberate-pattern controls, but it is a floor: 3 of 12 screens it called clean had a visible defect it missed.
 
 ### Real projects (read-only)
 
@@ -184,7 +184,7 @@ Without measurements the agent reads its own CSS and agrees with it. This skill 
 
 ## Status
 
-Early version (v0.6.2). Thresholds in `scripts/audit.js` may need tuning for your UI. Issues and false-positive reports are welcome.
+Early version (v0.7.0). Thresholds in `scripts/audit.js` may need tuning for your UI. Issues and false-positive reports are welcome.
 
 ## License
 

@@ -23,9 +23,16 @@
     }
     return true;
   };
-  const buttons = [...document.querySelectorAll(
-    'button, a[class*=btn], a[class*=button], [role=button], input[type=button], input[type=submit]'
-  )].filter(visible);
+  // links styled as buttons (utility CSS such as Tailwind has no "btn" class): a fill or border, side padding, button-sized
+  const looksLikeButton = (a) => {
+    const s = getComputedStyle(a), r = a.getBoundingClientRect();
+    const painted = s.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(s.borderTopWidth) > 0;
+    return painted && parseFloat(s.paddingLeft) >= 8 && r.height <= 64 && (a.textContent || '').trim().length <= 40;
+  };
+  const buttons = [...new Set([
+    ...document.querySelectorAll('button, a[class*=btn], a[class*=button], [role=button], input[type=button], input[type=submit]'),
+    ...[...document.querySelectorAll('a[href]')].filter(looksLikeButton),
+  ])].filter(visible);
   const vw = document.documentElement.clientWidth;
   // a counter badge or status dot pinned to a corner sticks out on purpose
   const isBadge = (c) => {

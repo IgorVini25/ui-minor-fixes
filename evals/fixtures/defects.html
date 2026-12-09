@@ -99,6 +99,13 @@
     <button class="btn">Mês</button>
   </div></section>
 
+<section><h2>Defect: a link styled as a button drops alone to the next row (nowrap + flex-wrap)</h2>
+  <div id="d-linkrow" style="display:flex;flex-wrap:wrap;gap:12px;max-width:300px">
+    <button class="btn" style="white-space:nowrap">Solicitações</button>
+    <button class="btn" style="white-space:nowrap">Timeline</button>
+    <a href="#novo" style="display:inline-flex;align-items:center;padding:8px 16px;border-radius:8px;background:#16437d;color:#fff;font-weight:700;white-space:nowrap;text-decoration:none">Novo projeto</a>
+  </div></section>
+
 <section><h2>Defect: button sticks out of its card</h2>
   <button class="btn" id="d-outside">Recolher</button></section>
 

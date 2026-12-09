@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 
 const AUDIT = fs.readFileSync(process.env.AUDIT_JS || // AUDIT_JS: testar uma versão candidata do script
   path.join(__dirname, '..', 'plugins', 'ui-minor-fixes', 'skills', 'ui-minor-fixes', 'scripts', 'audit.js'), 'utf8');
-const VIEWPORTS = [320, 375, 768, 1280];
+const VIEWPORTS = [320, 375, 768, 1024, 1152, 1280];
 
 async function measure(browser, file) {
   const distinct = new Map(); // "tipo|elemento" -> viewports onde apareceu
