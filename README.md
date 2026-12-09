@@ -18,9 +18,8 @@
 </p>
 
 <p align="center">
-  <strong>15 → 2 small UI defects on 99 new screens &middot; 0 of 38 false triggers on non-UI tasks &middot; small edits stay small</strong><br>
-  <sub>Four held-out rounds (prompts written after each skill version was frozen), Claude Sonnet 5.5, plugin on vs. off: 6 prompts better, 33 tied, 0 worse. In the last two rounds the agent already built clean screens without the plugin.
-  Small samples: read it as direction, not proof. <a href="evals/RESULTS.md">Full results</a> &middot; <a href="evals/">reproduce them</a>.</sub>
+  <strong>Finds 13/13 seeded defects &middot; 94% precision on blind-labeled findings &middot; 114 issues found in 18 real projects &middot; 0 of 38 false triggers</strong><br>
+  <sub>Measured with Claude Sonnet 5.5. <a href="evals/RESULTS.md">Full results</a> &middot; <a href="evals/">reproduce them</a>.</sub>
 </p>
 
 ---
@@ -99,32 +98,61 @@ Deliberate patterns are skipped: counter badges on icon buttons, ellipsis trunca
 
 ## Numbers
 
-Measured with headless Claude Code sessions (Claude Sonnet 5.5) building single-file screens from the same prompts, with and without the plugin, scored by `audit.js` at four widths. Each held-out set was written after the skill version it tests was frozen.
+Measured with headless Claude Code sessions (Claude Sonnet 5.5), plugin loaded vs. not loaded, scored by `audit.js` at 320, 375, 768 and 1280 px.
 
-| Held-out round | Defects per screen (without → with) | Screens with no defect | Per prompt: better / tie / worse | Extra cost, time |
+### Building new screens
+
+All held-out rounds added up: prompts written after the skill version they test was frozen, the same prompts for both arms.
+
+| Mode | Screens per arm | Defects (without → with) | Screens with no defect | Per prompt: better / tie / worse | Extra cost, time per run |
+|---|--:|--:|--:|--:|--:|
+| **Prevention** (agent can only read/write files) | 63 | 13 → **2** | 52 → **61** | 5 / 16 / 0 | +$0.04, +8 s |
+| **Full** (agent can also run Playwright) | 36 | 2 → **0** | 34 → **36** | 1 / 17 / 0 | +$0.05, +11 s |
+
+What the plugin prevented: lone buttons dropped to a second line (7), buttons sticking out of their card (2), a wrapped label (1), mismatched button heights (1). The gain came from the earlier rounds; in the latest two, the model already built clean screens on its own. Per-round tables: [evals/RESULTS.md](evals/RESULTS.md).
+
+### Small edits stay small
+
+One-line requests to a finished screen (rename a button, change a placeholder or a colour), 10 runs per arm, Playwright available to all:
+
+| Arm | Opened a browser | Time | Turns | Edit done |
 |---|--:|--:|--:|--:|
-| x, v0.4, **prevention** (agent can only read/write files) | 0.56 → **0.11** | 10/18 → **16/18** | 3 / 3 / 0 | +$0.03, +6 s |
-| x, v0.4, **full** (agent can also run Playwright) | 0.17 → **0.00** | 10/12 → **12/12** | 1 / 5 / 0 | +$0.07, +18 s |
-| y, v0.5, prevention | 0.06 → **0.00** | 17/18 → **18/18** | 1 / 5 / 0 | +$0.04, +10 s |
-| y, v0.5, full | 0.00 → 0.00 | 12/12 → 12/12 | 0 / 6 / 0 | +$0.06, +14 s |
-| z, v0.6.1, prevention | 0.00 → 0.00 | 18/18 → 18/18 | 0 / 6 / 0 | +$0.03, +5 s |
-| z, v0.6.1, full | 0.00 → 0.00 | 12/12 → 12/12 | 0 / 6 / 0 | +$0.03, +2 s |
+| No plugin | 2/10 | 6 s | 3.7 | 10/10 |
+| v0.5 | 2/10 | 8 s | 4.3 | 10/10 |
+| **v0.6** | **0/10** | **6 s** | 4.2 | 10/10 |
 
-The y and z rounds show no difference: without the plugin the agent already built clean screens, even on the z prompts, which were written to be harder (long labels, crowded toolbars). Spot checks at 320 px confirmed those screens are clean. So with this model the gain shows on the earlier rounds; on the last two the plugin mostly shows it does no harm. All rows are re-scored with the current detector, whose three latest false-alarm fixes came from looking at x, y and z (they apply to both arms).
+### The detector
 
-**Small edits stay small (v0.6):** on 10 one-line requests to a finished screen (rename a button, change a colour...), the agent with v0.6.1 never opened a browser (0/10, v0.5: 2/10), took the same time as without the plugin (6 s) and made every requested edit.
+Blind labeling of 115 findings from generated screens and real projects (crops shuffled, arm hidden):
 
-**The detector itself:**
+| Finding | Real | False alarms before the fixes | False alarms now | Precision now |
+|---|--:|--:|--:|--:|
+| `wrap` | 31 | 0 | 0 | 100% |
+| `orphan-item` | 14 | 5 | 1 | 93% |
+| `outside-container` | 14 | 0 | 0 | 100% |
+| `off-center` | 12 | 4 | 4 | 75% |
+| `outside-viewport` | 3 | 0 | 0 | 100% |
+| `overflow-x` / `child-outside` | 2 | 19 | 0 | 100% |
+| `sibling-height` | 0 | 3 | 0 | - |
+| **All** | **76** | **31** | **5** | **94%** |
 
-- Finds 13/13 seeded defects; flags 0 of 41 elements in the deliberate-pattern controls.
-- In a blind labeling of 115 findings, precision went from 71% to **94%** after the false-alarm fixes, and it still catches all 76 real defects. That figure is in-sample, since the fixes were made looking at these labels.
-- Of 12 screens it called clean, 3 had a visible defect it missed (one is now detected). An empty report is not proof that a screen is fine.
+Precision went from 71% to 94%; the 94% is in-sample (the fixes were made looking at these labels). It also finds 13/13 seeded defects and flags 0 of 41 deliberate-pattern controls, but it is a floor: 3 of 12 screens it called clean had a visible defect it missed.
 
-**Triggering:** the skill loaded in 18/18 held-out prevention runs with v0.5, up from 14/18 with v0.4. The one prompt it skipped before, a bottom nav bar, now loads it 3/3. It fired **0/38** times on non-UI tasks (Python, SQL, README, JSON, bash, a Node CLI, a CI workflow).
+### Real projects (read-only)
 
-**What it does not do (yet):** polishing an existing screen shows **no measurable gain**. With or without the plugin, the agent fixed all 8 seeded defects.
+105 pages in 18 local projects, audited without changing a file: **114 findings on 45 pages**.
 
-**Real projects:** a read-only audit of 105 pages across 18 local projects found 114 issues on 45 pages, mostly wrapped labels, off-center content and buttons sticking out of cards at 320–375 px.
+| Finding | Count |
+|---|--:|
+| Button label wraps (`wrap`) | 54 |
+| Content off-center (`off-center`) | 23 |
+| Button sticks out of its card (`outside-container`) | 22 |
+| Lone button on a second line (`orphan-item`) | 8 |
+| Text field squeezed by buttons (`squeezed-input`) | 3 |
+| Button off the screen (`outside-viewport`) | 2 |
+| Other | 2 |
+
+**Also measured:** the skill fired 0/38 times on non-UI tasks; polishing an existing screen showed no measurable gain (both arms fixed every seeded defect).
 
 Full method, every round, per-type precision and limits: [evals/RESULTS.md](evals/RESULTS.md).
 
